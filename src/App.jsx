@@ -8,7 +8,6 @@ import './App.css'
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY
-const adminEmail = (import.meta.env.VITE_ADMIN_EMAIL || '').toLowerCase()
 const supabase = supabaseUrl && supabaseAnonKey ? createClient(supabaseUrl, supabaseAnonKey) : null
 
 function readMembers() {
@@ -184,7 +183,7 @@ export default function App() {
   const [session,setSession]=useState(null),[loading,setLoading]=useState(true),[members,setMembers]=useState(starterMembers),[dataLoading,setDataLoading]=useState(false),[dataError,setDataError]=useState('')
   useEffect(()=>{if(!supabase){setLoading(false);return}supabase.auth.getSession().then(({data})=>{setSession(data.session);setLoading(false)});const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,next)=>setSession(next));return()=>subscription.unsubscribe()},[])
   const logout=useCallback(async()=>{await supabase?.auth.signOut();setSession(null)},[])
-  const isAdmin=!!session&&(session.user.email?.toLowerCase()===adminEmail||session.user.app_metadata?.role==='admin')
+  const isAdmin=!!session&&session.user.app_metadata?.role==='admin'
   const isApproved=!!session&&(isAdmin||session.user.app_metadata?.approved===true)
 
   const refreshSharedMembers=useCallback(async({seedIfEmpty=false}={})=>{
