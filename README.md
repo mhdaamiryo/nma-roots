@@ -1,16 +1,49 @@
-# React + Vite
+# NMA Roots — Family Archive
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A React + Vite family tree with a private Supabase email/password sign-in, interactive tree, member profiles and an administrator editing view.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+cp .env.example .env
+npm run dev
+``
 
-## React Compiler
+## Configure authentication
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Create a project at [Supabase](https://supabase.com/).
+2. In **Project Settings → API**, copy the Project URL and anon/publishable key into `.env`.
+3. In **Authentication → Providers**, enable Email.
+4. Create family accounts from **Authentication → Users** (invite users or create them manually). Public sign-up is not exposed in this app.
+5. Set `VITE_ADMIN_EMAIL` to the email address that should see administrator controls.
+6. Restart the Vite server after changing `.env`.
 
-## Expanding the Oxlint configuration
+Only the anon/publishable key belongs in a browser app. Never put a Supabase service-role key in `.env` used by Vite or commit real credentials.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Add portraits
+
+Put image files in `public/members/` and set a member's photo path in the profile editor, for example:
+
+`/members/abdullah.jpg`
+
+For a source-controlled change, edit the matching entry in the starter member list in `src/App.jsx` and commit the image under `public/members/`.
+
+## Family data
+
+The starter tree contains sample placeholder people because the supplied reference image does not provide readable names or biographical details. Replace the entries in `starterMembers` in `src/App.jsx` with the real family records. Each record has:
+
+- `id`: unique identifier
+- `name`, `relation`, `generation`
+- `parentId`: the parent member's ID (use `null` for a root)
+- `birth`, `death`, `location`, `bio`
+- `photo`: public image path, e.g. `/members/person.jpg`
+
+The admin editor currently saves profile changes in that browser's local storage. It is intended for quick curation on the admin device; it does not sync edits to other devices. For multi-admin or cross-device editing, connect a Supabase database table with Row Level Security policies before launch.
+
+## Build
+
+```bash
+npm run build
+npm run preview
+``
