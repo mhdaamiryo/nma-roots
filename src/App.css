@@ -14,3 +14,92 @@
 .detail-display{display:flex;justify-content:space-between;gap:15px;padding:9px 0;border-bottom:1px solid #f0eee8;font-size:11px}
 .detail-display small{color:#929287}.detail-display b{color:#4e5948;text-align:right}
 @media(max-width:760px){.add-detail-row{flex-direction:column}.custom-details-heading{align-items:flex-start;gap:5px;flex-direction:column}}
+
+/* Mobile-first polish, touch feedback and gentle motion */
+button,.member-tile,.person-node,.primary-btn,.secondary-btn{ -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:active,.member-tile:active,.person-node:active{transform:scale(.975)}
+.primary-btn,.secondary-btn,.icon-btn,.member-tile,.person-node,.search-results>button{transition:transform .2s ease,box-shadow .25s ease,background .25s ease,border-color .25s ease}
+.primary-btn:hover,.secondary-btn:hover{box-shadow:0 7px 18px #34433220}
+.workspace{animation:pageEnter .55s ease both}
+.page-heading,.toolbar,.tree-shell,.people-grid,.admin-panel{animation:riseIn .55s ease both}
+.people-grid .member-tile{animation:riseIn .45s ease both}
+.member-tile:hover{box-shadow:0 12px 26px #54452b12}
+.person-node{min-height:86px}
+.person-node:hover{box-shadow:0 12px 24px #54452b20}
+.profile-modal{animation:modalPop .25s ease both}
+.modal-backdrop{animation:fadeIn .2s ease both}
+.brand-icon{transition:transform .4s ease}
+.brand:hover .brand-icon{transform:rotate(-10deg) scale(1.08)}
+.auth-switch{display:block;width:100%;border:0;background:none;color:#64785b;font-size:11px;padding:14px 5px 0}
+.upload-photo-btn{display:flex!important;align-items:center;justify-content:center;gap:8px;border:1px dashed #b9c5ae;border-radius:8px;padding:13px;color:#586d4f!important;background:#f7f9f4;cursor:pointer}
+.upload-photo-btn input{display:none}
+.pending-screen{max-width:480px;margin:12vh auto;padding:34px;background:#fff;border:1px solid #ebe7dc;border-radius:16px;box-shadow:0 20px 60px #4c422010}
+.pending-screen .brand-icon{margin-bottom:25px}
+.pending-screen h1{font-family:'Playfair Display',serif;font-size:42px;font-weight:500;color:#29332b}
+.pending-screen p{font-size:13px;line-height:1.8;color:#7f8378;margin-bottom:22px}
+@keyframes pageEnter{from{opacity:0}to{opacity:1}}
+@keyframes riseIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes modalPop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@media(max-width:760px){
+  .topbar{height:62px;padding:0 12px;gap:8px}
+  .brand{gap:7px;font-size:11px;letter-spacing:1.3px}
+  .brand-icon{width:34px;height:34px}
+  .topbar nav{gap:3px}
+  .topbar nav button{font-size:10px;padding:0 7px}
+  .top-actions{gap:5px}
+  .user-chip{width:29px;height:29px}
+  .main-content{padding:25px 12px 20px}
+  .page-heading{gap:8px;margin-bottom:22px}
+  .page-heading h1{font-size:46px}
+  .page-heading p{font-size:11px;max-width:230px;line-height:1.6}
+  .family-stat{gap:7px;padding:8px;border-radius:9px}
+  .family-stat strong{font-size:17px}
+  .family-stat span{font-size:8px;max-width:62px}
+  .toolbar{gap:10px;margin-bottom:12px}
+  .toolbar-right{gap:8px}
+  .private-label{font-size:9px}
+  .primary-btn,.secondary-btn{min-height:42px;padding:10px 12px}
+  .tree-shell{border-radius:13px}
+  .tree-label{height:42px;font-size:8px;padding:0 10px}
+  .tree-label span+span{font-size:8px}
+  .flow-area{height:70svh;min-height:480px;max-height:760px}
+  .flow-area .react-flow__node{width:208px}
+  .person-node{width:208px;min-height:88px;padding:11px;gap:11px;border-radius:12px}
+  .node-photo{width:48px;height:54px;border-radius:8px}
+  .node-copy strong{font-size:12px;max-width:118px}
+  .node-copy small{font-size:10px;max-width:118px}
+  .node-generation{font-size:9px}
+  .react-flow__controls{bottom:12px!important;left:10px!important}
+  .react-flow__controls button{width:34px!important;height:34px!important}
+  .react-flow__minimap{display:none}
+  .fit-button{right:9px;top:9px;padding:9px 10px;font-size:10px}
+  .tree-footer{height:39px;padding:0 10px;font-size:9px}
+  .people-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .member-tile{padding:15px 8px;border-radius:12px;min-width:0}
+  .tile-avatar{width:58px;height:58px}
+  .member-tile b{font-size:11px;text-align:center;max-width:100%;overflow-wrap:anywhere}
+  .member-tile small{font-size:9px;text-align:center}
+  .admin-panel{padding:15px}
+  .admin-panel form{gap:8px}
+  .admin-panel input,.admin-panel select{min-height:43px}
+  .profile-modal{width:100%;max-height:92svh;border-radius:18px 18px 12px 12px}
+  .modal-backdrop{padding:10px;align-items:end}
+  .profile-cover{height:110px}
+  .profile-body{padding:49px 19px 22px}
+  .profile-body h2{font-size:28px}
+  .profile-body label{font-size:11px}
+  .edit-input{min-height:43px;font-size:14px}
+  .profile-body textarea{min-height:90px}
+  .modal-actions{position:sticky;bottom:-22px;background:#fff;padding:12px 0 4px}
+  .modal-actions button{flex:1}
+  .page-footer{padding:20px 0 4px;gap:10px;font-size:7px}
+  .page-footer span+span{font-size:9px}
+  .login-form-wrap{width:100%;max-width:420px}
+  .login-form-wrap h2{font-size:30px}
+  .input-wrap{height:50px}
+  .input-wrap input{font-size:16px}
+  .login-form-wrap label{font-size:12px}
+  .pending-screen{margin:8vh 14px;padding:25px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
