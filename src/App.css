@@ -103,3 +103,37 @@ button:active,.member-tile:active,.person-node:active{transform:scale(.975)}
   .pending-screen{margin:8vh 14px;padding:25px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+
+/* Family branches, grouped people and admin controls */
+.profile-admin-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.profile-admin-actions .edit-profile-btn{margin-top:0}
+.danger-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 13px;border:1px solid #efd8d3;border-radius:7px;background:#fff5f3;color:#a34e43;font-size:12px;font-weight:600}
+.danger-btn:hover{background:#fce9e5}
+.branch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.branch-card{min-height:175px;padding:22px;text-align:left;background:linear-gradient(145deg,#fff,#f7f6f0);border:1px solid #e9e5da;border-radius:12px;color:#394036;display:flex;flex-direction:column;align-items:flex-start;transition:.2s}
+.branch-card:hover{transform:translateY(-3px);border-color:#b8a27d;box-shadow:0 12px 26px #54452b12}
+.branch-card h3,.people-group-heading h3{font-family:'Playfair Display',serif;font-size:23px;font-weight:500;margin:8px 0 4px}
+.branch-card p{font-size:11px;color:#8b8d82;margin:0}
+.branch-open{display:flex;align-items:center;gap:6px;margin-top:auto;padding-top:20px;color:#64785b;font-size:11px;font-weight:600}
+.people-groups{display:flex;flex-direction:column;gap:22px}
+.people-group{padding:17px;background:#fff;border:1px solid #eae7df;border-radius:12px}
+.people-group-heading{display:flex;align-items:center;gap:14px;justify-content:space-between;margin-bottom:14px}
+.people-group-heading h3{font-size:20px;margin:3px 0 0}
+.people-group-heading h3 small{font-family:inherit;font-size:12px;color:#929287;font-weight:400}
+.people-group-heading>span{font-size:10px;color:#99998e;white-space:nowrap}
+.text-button{border:0;background:transparent;color:#64785b;font-size:10px;display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.tree-label .text-button{font-size:10px;margin-right:10px}
+@media(max-width:760px){
+ .branch-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .branch-card{min-height:150px;padding:14px}
+ .branch-card h3{font-size:18px;overflow-wrap:anywhere}
+ .branch-card p{font-size:9px}
+ .people-group{padding:11px}
+ .people-group-heading{align-items:flex-start;flex-wrap:wrap;gap:7px}
+ .people-group-heading h3{font-size:17px}
+ .people-group-heading>span{margin-left:auto}
+ .people-group-heading .text-button{width:100%;justify-content:flex-start}
+ .profile-admin-actions{display:grid;grid-template-columns:1fr 1fr}
+ .profile-admin-actions .edit-profile-btn{grid-column:1/-1}
+}
