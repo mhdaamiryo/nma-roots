@@ -64,7 +64,7 @@ using (bucket_id = 'family-photos');
 
 ## Family data and current limitation
 
-The starter family records are in `src/familyData.js`. Member edits are currently stored in the browser's local storage, so they do not sync between devices yet. Photo files are uploaded to Supabase Storage, but the profile data itself still needs a Supabase database table and Row Level Security before all family members can see the same edits. Do not treat browser-side admin controls as secure authorization for shared data.
+Family profiles are stored in the shared `public.family_members` Supabase table. Admin additions, edits and deletions are written to the database; approved family members can read the shared records. The app subscribes to Supabase Realtime so changes appear while the site is open, and it loads the latest data on each visit. The first admin to open the app seeds the table with the existing family tree (including any legacy local edits in that admin browser). Run `supabase/schema.sql` once in Supabase SQL Editor before using the shared tree. For secure writes, set the administrator's Supabase **app_metadata** to `{ "role": "admin", "approved": true }`; for each approved family account set `{ "approved": true }`. These are server-managed app_metadata claims, not user_metadata. After changing app_metadata, the user must sign out and sign in again so the JWT refreshes. Never put a service-role key in frontend code.
 
 ## Build
 
