@@ -137,3 +137,119 @@ button:active,.member-tile:active,.person-node:active{transform:scale(.975)}
  .profile-admin-actions{display:grid;grid-template-columns:1fr 1fr}
  .profile-admin-actions .edit-profile-btn{grid-column:1/-1}
 }
+
+
+/* NMA Roots — obsidian, champagne gold and warm ivory theme */
+:root{color-scheme:dark}
+body,.workspace{background:#101112;color:#eee9df}
+.workspace{background:radial-gradient(ellipse at 50% -20%,#29251d 0%,#151515 42%,#101112 100%)}
+.topbar{background:#141516;border-bottom:1px solid #393126}
+.brand,.brand b{color:#eee8dc}
+.brand small{color:#a99a7a}
+.brand-icon{background:#29251e;color:#d6b875}
+.topbar nav button{color:#a9a397}
+.topbar nav button:hover,.topbar nav button.nav-active{color:#e4c37f}
+.topbar nav button.nav-active:after{background:#c6a45f}
+.user-chip{background:#29251f;color:#e4c37f;border:1px solid #665333}
+.admin-pill{background:#29251f;color:#dfbf7b;border:1px solid #57472c}
+.main-content{color:#eee9df}
+.eyebrow{color:#c3a66d}
+.page-heading h1,.page-heading h1 em{color:#f1eadc}
+.page-heading h1 em{color:#d4b16d}
+.page-heading p{color:#aaa397}
+.family-stat{background:#1b1b1a;border:1px solid #393328;color:#d9bd80}
+.family-stat span{color:#a9a194}
+.search-box{background:#1b1c1d;border-color:#3b3831;color:#b9a778}
+.search-box input{background:transparent;color:#eee9df}
+.search-box input::placeholder{color:#817c71}
+.private-label{color:#aaa08e}
+.primary-btn{background:#b89450;color:#171512}
+.primary-btn:hover{background:#d0ad68}
+.secondary-btn{background:#282722;color:#dfc58e;border-color:#51452e}
+.secondary-btn:hover{background:#353027}
+.tree-shell,.admin-panel,.people-group{background:#191a1b;border-color:#39352d;box-shadow:0 12px 38px #0005}
+.tree-label,.tree-footer{border-color:#37332b;color:#b2a78f}
+.tree-label span+span{color:#a9a194}
+.flow-area{background-color:#141516;background-image:radial-gradient(#4b412e 0.8px,transparent .8px);background-size:24px 24px}
+.flow-area .react-flow__pane{background:transparent}
+.person-node{background:linear-gradient(145deg,#252525,#191a1b);border:1px solid #80683d;box-shadow:0 8px 22px #0008;color:#eee9df;border-radius:12px}
+.person-node:hover,.person-node.is-selected{border-color:#e0bd72;box-shadow:0 0 0 1px #d0ad6855,0 12px 28px #000a}
+.node-photo{background:#3b3325;color:#e1c17c;border:1px solid #645333}
+.node-copy strong{color:#f1eadc}
+.node-copy small{color:#b4aa98}
+.node-generation{color:#e0bd72;background:#3a3020;border-radius:4px;padding:3px 5px;top:7px;right:7px}
+.react-flow__handle{background:#d5b46f;border:1px solid #171717}
+.react-flow__edge-path{stroke:#b89554;stroke-width:2}
+.react-flow__controls{background:#201f1c;border-color:#625337!important}
+.react-flow__controls button{background:#242321!important;border-color:#514630!important;fill:#e0bd72!important}
+.react-flow__controls button:hover{background:#393328!important}
+.react-flow__minimap{background:#211f1a!important;border-color:#69583a!important}
+.react-flow__minimap-mask{fill:#101112;fill-opacity:.72}
+.react-flow__minimap-node{fill:#c4a15c!important;stroke:#e4c982!important}
+.fit-button{background:#242321;border-color:#675637;color:#e2c27e}
+.tree-footer i{background:#d0ad68}
+.branch-card,.member-tile{background:linear-gradient(145deg,#222222,#191a1b);border-color:#40392d;color:#eee9df}
+.branch-card:hover,.member-tile:hover{border-color:#c6a45f;box-shadow:0 12px 28px #0008}
+.branch-card h3,.people-group-heading h3{color:#f0e8d8}
+.branch-card p,.member-tile small{color:#aaa194}
+.branch-open,.text-button{color:#d6b875}
+.people-group-heading h3 small{color:#b4a990}
+.tile-avatar{background:#383022;color:#e2c27e}
+.tile-gen{color:#d4b16d}
+.search-results{background:#191a1b}
+.search-results>button{background:#222324;border-color:#3d3930;color:#c4b99f}
+.search-results>button:hover{border-color:#b89450}
+.search-results b{color:#f0e8d8}
+.search-results small{color:#aaa194}
+.result-avatar{background:#3a3121;color:#e2c27e}
+.admin-panel h3{color:#f0e8d8}
+.admin-panel p,.admin-help{color:#aaa194}
+.admin-panel input,.admin-panel select,.edit-input{background:#222324;border-color:#4a453a;color:#f0e8d8}
+.admin-panel input::placeholder,.edit-input::placeholder{color:#928979}
+.admin-help code,.setup-screen code{background:#3a3325;color:#e0bd72}
+.notice{background:#29271f;color:#e0c98f;border-color:#625337}
+.page-footer{color:#81796c}
+.modal-backdrop{background:#050505c9}
+.profile-modal{background:#1b1c1d;border:1px solid #4a4030;color:#eee9df}
+.profile-cover{background:linear-gradient(120deg,#332d22,#1f2020)}
+.profile-avatar{background:#403522;border-color:#1b1c1d;color:#e4c37f}
+.profile-body h2{color:#f1eadc}
+.profile-body label{color:#c0b59e}
+.profile-facts,.profile-bio{color:#b6ad9d}
+.profile-bio{border-bottom:1px solid #39352d;padding-bottom:14px}
+.detail-display{border-color:#39352d}
+.detail-display small{color:#a99f8c}.detail-display b{color:#e2d4b5}
+.custom-details{border-color:#39352d}
+.custom-details-heading{color:#e0c58e}
+.custom-details-heading span{color:#a99f8c}
+.danger-btn{background:#35201e;border-color:#70433a;color:#e6a59a}
+.danger-btn:hover{background:#482723}
+.modal-actions{background:#1b1c1d}
+.icon-btn{color:#d5c8aa}
+.login-screen{background:#101112}
+.login-art{background:radial-gradient(circle at 20% 20%,#3d3322,#171818 65%);color:#f0e8d8}
+.login-art .eyebrow{color:#d5b979}
+.login-art h1 em{color:#d9b66d}
+.login-art>p{color:#c0b7a6}
+.login-art-bottom{color:#bba779}
+.login-panel{background:#151617}
+.login-form-wrap h2{color:#f0e8d8}
+.login-form-wrap .muted{color:#aaa194}
+.login-form-wrap label{color:#d0c4ab}
+.input-wrap{background:#202122;border-color:#484238;color:#c7ad76}
+.input-wrap input{background:transparent;color:#f0e8d8}
+.input-wrap input::placeholder{color:#827b6d}
+.auth-switch{color:#d4b16d}
+.secure-note,.login-panel footer{color:#9b907c}
+.mobile-mark{background:#30291e;color:#d8b66f}
+.loading-screen,.setup-screen,.pending-screen{background:#151617;color:#e8dfce}
+.setup-screen,.pending-screen{border-color:#40392d}
+.setup-screen h1,.pending-screen h1{color:#f0e8d8}
+.setup-screen p,.pending-screen p{color:#b9af9d}
+@media(max-width:760px){
+ .topbar{background:#141516}
+ .topbar nav button{color:#b5aa94}
+ .topbar nav button.nav-active{color:#e4c37f}
+ .people-group{background:#191a1b}
+ .tree-label{background:#191a1b}
+}
