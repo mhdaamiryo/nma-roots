@@ -45,7 +45,7 @@ function buildGraph(members, onOpen, selectedId) {
   const children = id => members.filter(m => m.parentId === id)
   const leafCount = m => { const kids=children(m.id); return kids.length ? kids.reduce((n,k)=>n+leafCount(k),0) : 1 }
   const nodes=[], edges=[]
-  const xGap=235, yGap=185
+  const xGap=270, yGap=215
   let cursor=0
   const place=(member,depth)=>{
     const kids=children(member.id)
@@ -54,7 +54,7 @@ function buildGraph(members, onOpen, selectedId) {
       kids.forEach(child=>place(child,depth+1))
       const end=cursor
       nodes.push({id:member.id,type:'person',position:{x:((start+end-1)/2)*xGap,y:depth*yGap},data:{member,onOpen,selected:member.id===selectedId}})
-      kids.forEach(child=>edges.push({id:`${member.id}-${child.id}`,source:member.id,target:child.id,type:'smoothstep',style:{stroke:'#c8b28d',strokeWidth:1.6}}))
+      kids.forEach(child=>edges.push({id:`${member.id}-${child.id}`,source:member.id,target:child.id,type:'smoothstep',style:{stroke:'#c6a45f',strokeWidth:2,opacity:.9}}))
     } else {
       nodes.push({id:member.id,type:'person',position:{x:cursor*xGap,y:depth*yGap},data:{member,onOpen,selected:member.id===selectedId}})
       cursor+=1
@@ -106,7 +106,7 @@ function ProfileModal({member,isAdmin,onClose,onSave,onDelete,onAddChild,childCo
 function TreeCanvas({graph}) {
   const {fitView}=useReactFlow()
   useEffect(()=>{const t=setTimeout(()=>fitView({padding:.2,duration:450}),100);return()=>clearTimeout(t)},[graph.nodes.length,fitView])
-  return <><ReactFlow nodes={graph.nodes} edges={graph.edges} nodeTypes={nodeTypes} fitView minZoom={.12} maxZoom={1.5} nodesDraggable={false} nodesConnectable={false} elementsSelectable={false} proOptions={{hideAttribution:true}}><Background color="#e8e0d3" gap={24} size={1}/><Controls showInteractive={false}/><MiniMap pannable zoomable nodeColor="#c7ad83" maskColor="rgba(248,246,241,.72)"/></ReactFlow><button className="fit-button" onClick={()=>fitView({padding:.2,duration:450})}><Maximize2 size={15}/> Fit family</button></>
+  return <><ReactFlow nodes={graph.nodes} edges={graph.edges} nodeTypes={nodeTypes} fitView minZoom={.12} maxZoom={1.5} nodesDraggable={false} nodesConnectable={false} elementsSelectable={false} proOptions={{hideAttribution:true}}><Background color="#51452f" gap={30} size={1}/><Controls showInteractive={false}/><MiniMap pannable zoomable nodeColor="#c6a45f" maskColor="rgba(8,8,8,.72)"/></ReactFlow><button className="fit-button" onClick={()=>fitView({padding:.2,duration:450})}><Maximize2 size={15}/> Fit family</button></>
 }
 
 function TreeWorkspace({members,setMembers,user,isAdmin,onLogout}) {
