@@ -20,7 +20,7 @@ npm run dev
    { "approved": true }
    ``
    Save the user, then ask them to sign out and sign in again. The website checks the signed-in JWT's app_metadata claim. Do not put approval in user_metadata because users can edit that themselves.
-5. Your admin account is the email configured in `VITE_ADMIN_EMAIL`; it bypasses approval and sees admin controls.
+5. Set your administrator account's **app_metadata** to `{ "role": "admin", "approved": true }`. Admin access is based on this server-managed claim so database security policies can verify it; an email address in frontend environment variables is not secure authorization.
 6. For a public launch, move admin identity and approval management to a trusted server/Edge Function. The current admin email is a frontend configuration value and is not a complete authorization system for database writes.
 
 ## Photo uploads
