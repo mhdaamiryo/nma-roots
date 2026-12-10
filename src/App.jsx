@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import ReactFlow, { Background, Controls, MiniMap, Handle, Position, ReactFlowProvider, useReactFlow } from '@xyflow/react'
+import { ReactFlow, Background, Controls, MiniMap, Handle, Position, ReactFlowProvider, useReactFlow } from '@xyflow/react'
 import { Search, LogOut, Users, Heart, ShieldCheck, X, Pencil, Save, Camera, TreePine, ZoomIn, Maximize2, Mail, Lock, CalendarDays, MapPin, ArrowUpRight } from 'lucide-react'
 import { createClient } from '@supabase/supabase-js'
 import '@xyflow/react/dist/style.css'
