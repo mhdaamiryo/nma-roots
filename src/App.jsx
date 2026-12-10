@@ -36,6 +36,19 @@ function readMembers() {
 const displayName = m => [m.name, m.surname].filter(Boolean).join(' ')
 const initials = name => (name || '?').split(/\s+/).map(x => x[0]).slice(0,2).join('').toUpperCase()
 
+const memberToRow = member => ({
+  id: member.id, name: member.name || '', surname: member.surname || '', spouse: member.spouse || '',
+  relation: member.relation || '', generation: member.generation || '', parent_id: member.parentId || null,
+  birth: member.birth || '', death: member.death || '', location: member.location || '',
+  bio: member.bio || '', photo: member.photo || '', details: member.details || {}
+})
+const rowToMember = row => ({
+  id: row.id, name: row.name, surname: row.surname || '', spouse: row.spouse || '',
+  relation: row.relation || '', generation: row.generation || '', parentId: row.parent_id || null,
+  birth: row.birth || '', death: row.death || '', location: row.location || '',
+  bio: row.bio || '', photo: row.photo || '', details: row.details || {}
+})
+
 function PersonNode({ data }) {
   const member = data.member
   return <button className={`person-node ${data.selected ? 'is-selected' : ''}`} onClick={() => data.onOpen(member)}>
@@ -128,12 +141,34 @@ function TreeWorkspace({members,setMembers,user,isAdmin,onLogout}) {
   const branchFor=member=>{let current=member;while(current&&current.generation!=='II'){current=members.find(p=>p.id===current.parentId)}return current};
   const peopleByBranch=branchRoots.map(branch=>({branch,people:members.filter(m=>branchFor(m)?.id===branch.id)}));
   const childrenCount=id=>members.filter(m=>m.parentId===id).length;
-  const persist=next=>{setMembers(next);localStorage.setItem('nma-roots-members',JSON.stringify(next))}
+  const persist=async next=>{
+    const {error}=await supabase.from('family_members').upsert(next.map(memberToRow),{onConflict:'id'})
+    if(error) throw error
+    setMembers(next)
+  }
   const flash=msg=>{setNotice(msg);setTimeout(()=>setNotice(''),3500)}
-  const saveMember=updated=>{persist(members.map(m=>m.id===updated.id?updated:m));setSelected(updated);flash('Member details saved on this device.')}
-  const addMember=e=>{e.preventDefault();if(!newName.trim())return;const parent=members.find(m=>m.id===parentId);const generation=parent?.generation==='I'?'II':parent?.generation==='II'?'III':parent?.generation==='III'?'IV':parent?.generation==='IV'?'V':'I';const next=[...members,{id:crypto.randomUUID(),name:newName.trim(),surname:newSurname.trim(),spouse:newSpouse.trim(),relation:parent?`Child of ${displayName(parent)}`:'Family member',generation,parentId:parentId||null,birth:'',death:'',location:'',bio:'',photo:'',details:{}}];persist(next);setNewName('');setNewSurname('');setNewSpouse('');setShowAdmin(false);flash(parent?`Added ${newName.trim()} as a child of ${displayName(parent)}.`:'New family root added.')};
+  const saveMember=async updated=>{
+    try { await persist(members.map(m=>m.id===updated.id?updated:m));setSelected(updated);flash('Changes saved and shared with the family.') }
+    catch(error){flash(`Could not save changes: ${error.message}`)}
+  }
+  const addMember=async e=>{
+    e.preventDefault();if(!newName.trim())return
+    const parent=members.find(m=>m.id===parentId)
+    const generation=parent?.generation==='I'?'II':parent?.generation==='II'?'III':parent?.generation==='III'?'IV':parent?.generation==='IV'?'V':'I'
+    const person={id:crypto.randomUUID(),name:newName.trim(),surname:newSurname.trim(),spouse:newSpouse.trim(),relation:parent?`Child of ${displayName(parent)}`:'Family member',generation,parentId:parentId||null,birth:'',death:'',location:'',bio:'',photo:'',details:{}}
+    try { await persist([...members,person]);setNewName('');setNewSurname('');setNewSpouse('');setShowAdmin(false);flash(parent?`Added ${person.name} as a child of ${displayName(parent)}. Shared with the family.`:'New family root added and shared with the family.') }
+    catch(error){flash(`Could not add person: ${error.message}`)}
+  };
   const startAddChild=parent=>{setParentId(parent.id);setNewName('');setNewSurname('');setNewSpouse('');setShowAdmin(true);setSelected(null);setActiveTab('people');window.setTimeout(()=>document.querySelector('.admin-panel')?.scrollIntoView({behavior:'smooth',block:'center'}),80)};
-  const deleteMember=(member)=>{const removeIds=new Set([member.id]);let changed=true;while(changed){changed=false;members.forEach(m=>{if(m.parentId&&removeIds.has(m.parentId)&&!removeIds.has(m.id)){removeIds.add(m.id);changed=true}})}const descendants=removeIds.size-1;const warning=descendants?` and ${descendants} descendant${descendants===1?'':'s'}`:'';if(!window.confirm(`Delete ${displayName(member)}${warning}? This cannot be undone.`))return;persist(members.filter(m=>!removeIds.has(m.id)));setSelected(null);flash(`${displayName(member)} and their subtree were deleted.`)}
+  const deleteMember=async member=>{
+    const removeIds=new Set([member.id]);let changed=true
+    while(changed){changed=false;members.forEach(m=>{if(m.parentId&&removeIds.has(m.parentId)&&!removeIds.has(m.id)){removeIds.add(m.id);changed=true}})}
+    const descendants=removeIds.size-1;const warning=descendants?` and ${descendants} descendant${descendants===1?'':'s'}`:''
+    if(!window.confirm(`Delete ${displayName(member)}${warning}? This cannot be undone.`))return
+    const {error}=await supabase.from('family_members').delete().in('id',[...removeIds])
+    if(error){flash(`Could not delete person: ${error.message}`);return}
+    setMembers(members.filter(m=>!removeIds.has(m.id)));setSelected(null);flash(`${displayName(member)} and their subtree were deleted for everyone.`)
+  }
   const openSearch=m=>{setSelected(m);setActiveTab('tree')}
   return <div className="workspace"><header className="topbar"><a className="brand" href="#"><span className="brand-icon"><TreePine size={21}/></span><span>NMA <b>ROOTS</b><small>FAMILY ARCHIVE</small></span></a><nav><button className={activeTab==='tree'?'nav-active':''} onClick={()=>setActiveTab('tree')}>Family tree</button><button className={activeTab==='people'?'nav-active':''} onClick={()=>setActiveTab('people')}>People <span className="nav-count">{members.length}</span></button><button className={activeTab==='branches'?'nav-active':''} onClick={()=>{setFocusBranch('');setActiveTab('branches')}}>Family branches</button></nav><div className="top-actions">{isAdmin&&<span className="admin-pill"><ShieldCheck size={14}/> Admin</span>}<span className="user-chip">{user.email?.slice(0,1).toUpperCase()}</span><button className="icon-btn" title="Sign out" onClick={onLogout}><LogOut size={17}/></button></div></header>
   <main className="main-content"><div className="page-heading"><div><span className="eyebrow">THE FAMILY ARCHIVE</span><h1>Our <em>roots.</em></h1><p>Explore the generations, discover connections and keep every story alive.</p></div><div className="family-stat"><Users size={18}/><div><strong>{members.length}</strong><span>People remembered</span></div></div></div>
@@ -146,14 +181,49 @@ function TreeWorkspace({members,setMembers,user,isAdmin,onLogout}) {
 }
 
 export default function App() {
-  const [session,setSession]=useState(null),[loading,setLoading]=useState(true),[members,setMembers]=useState(readMembers)
+  const [session,setSession]=useState(null),[loading,setLoading]=useState(true),[members,setMembers]=useState(starterMembers),[dataLoading,setDataLoading]=useState(false),[dataError,setDataError]=useState('')
   useEffect(()=>{if(!supabase){setLoading(false);return}supabase.auth.getSession().then(({data})=>{setSession(data.session);setLoading(false)});const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,next)=>setSession(next));return()=>subscription.unsubscribe()},[])
   const logout=useCallback(async()=>{await supabase?.auth.signOut();setSession(null)},[])
+  const isAdmin=!!session&&(session.user.email?.toLowerCase()===adminEmail||session.user.app_metadata?.role==='admin')
+  const isApproved=!!session&&(isAdmin||session.user.app_metadata?.approved===true)
+
+  const refreshSharedMembers=useCallback(async({seedIfEmpty=false}={})=>{
+    if(!supabase)return
+    const {data,error}=await supabase.from('family_members').select('*')
+    if(error)throw error
+    if(data?.length){setMembers(data.map(rowToMember));return}
+    if(seedIfEmpty&&isAdmin){
+      const legacy=readMembers()
+      const {error:seedError}=await supabase.from('family_members').upsert(legacy.map(memberToRow),{onConflict:'id'})
+      if(seedError)throw seedError
+      setMembers(legacy)
+    }else{
+      setMembers(starterMembers)
+    }
+  },[isAdmin])
+
+  useEffect(()=>{
+    if(!session||!isApproved)return
+    let active=true
+    setDataLoading(true);setDataError('')
+    const load=async()=>{
+      try{await refreshSharedMembers({seedIfEmpty:true})}
+      catch(error){if(active)setDataError(error.message||'Could not load the shared family tree.')}
+      finally{if(active)setDataLoading(false)}
+    }
+    load()
+    const channel=supabase.channel('family-members-live')
+      .on('postgres_changes',{event:'*',schema:'public',table:'family_members'},()=>{
+        refreshSharedMembers().catch(error=>{if(active)setDataError(error.message||'Live update failed.')})
+      }).subscribe()
+    return()=>{active=false;supabase.removeChannel(channel)}
+  },[session?.user?.id,isApproved,refreshSharedMembers])
+
   if(loading)return <div className="loading-screen"><TreePine size={28}/><span>Opening the family archive…</span></div>
   if(!supabase)return <div className="setup-screen"><div className="brand-icon"><TreePine/></div><span className="eyebrow">ONE-TIME SETUP REQUIRED</span><h1>Connect your family archive.</h1><p>Authentication is ready to use, but this project needs your Supabase project credentials.</p><ol><li>Create a project in Supabase.</li><li>Enable Email authentication and create invited family accounts.</li><li>Add <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_ANON_KEY</code> to your local <code>.env</code> file.</li><li>Set <code>VITE_ADMIN_EMAIL</code> to the administrator's email.</li></ol><p className="muted">See the README for the full setup guide. Never put a service-role key in frontend code.</p></div>
   if(!session)return <Login/>
-  const isAdmin=session.user.email?.toLowerCase()===adminEmail||session.user.app_metadata?.role==='admin'
-  const isApproved = isAdmin || session.user.app_metadata?.approved === true
   if (!isApproved) return <main className="login-screen"><div className="login-panel"><div className="login-form-wrap"><div className="mobile-mark"><TreePine/></div><span className="eyebrow">ACCESS PENDING</span><h2>Your account is awaiting approval.</h2><p className="muted">The family administrator must approve your account before you can view the family tree. Once approved, sign out and sign in again.</p><button className="secondary-btn" onClick={logout}>Sign out</button></div></div></main>
+  if(dataLoading)return <div className="loading-screen"><TreePine size={28}/><span>Syncing the family archive…</span></div>
+  if(dataError)return <div className="setup-screen"><div className="brand-icon"><TreePine/></div><span className="eyebrow">DATABASE SETUP REQUIRED</span><h1>Finish connecting the family archive.</h1><p>{dataError}</p><p className="muted">Open the Supabase SQL Editor and run the setup script in <code>supabase/schema.sql</code> from the GitHub repository, then refresh this page.</p></div>
   return <TreeWorkspace members={members} setMembers={setMembers} user={session.user} isAdmin={isAdmin} onLogout={logout}/>
 }
