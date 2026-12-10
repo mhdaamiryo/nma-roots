@@ -1,6 +1,6 @@
 # NMA Roots — Family Archive
 
-A React + Vite family tree with a private Supabase email/password sign-in, interactive tree, member profiles and an administrator editing view.
+A mobile-first React + Vite family tree with Supabase authentication, approval-gated accounts, member profiles and administrator tools.
 
 ## Run locally
 
@@ -8,42 +8,67 @@ A React + Vite family tree with a private Supabase email/password sign-in, inter
 npm install
 cp .env.example .env
 npm run dev
-``
+```
 
-## Configure authentication
+## Authentication and approval
 
-1. Create a project at [Supabase](https://supabase.com/).
-2. In **Project Settings → API**, copy the Project URL and anon/publishable key into `.env`.
-3. In **Authentication → Providers**, enable Email.
-4. Create family accounts from **Authentication → Users** (invite users or create them manually). Public sign-up is not exposed in this app.
-5. Set `VITE_ADMIN_EMAIL` to the email address that should see administrator controls.
-6. Restart the Vite server after changing `.env`.
+1. In Supabase, open **Authentication → Providers → Email** and enable Email.
+2. The website offers **Create an account**. A new person signs up with email and password.
+3. Their account is held at the **Access Pending** screen until you approve it.
+4. To approve: open **Supabase → Authentication → Users**, select the new user, and edit their **app_metadata** to include:
+   ```json
+   { "approved": true }
+   ``
+   Save the user, then ask them to sign out and sign in again. The website checks the signed-in JWT's app_metadata claim. Do not put approval in user_metadata because users can edit that themselves.
+5. Your admin account is the email configured in `VITE_ADMIN_EMAIL`; it bypasses approval and sees admin controls.
+6. For a public launch, move admin identity and approval management to a trusted server/Edge Function. The current admin email is a frontend configuration value and is not a complete authorization system for database writes.
 
-Only the anon/publishable key belongs in a browser app. Never put a Supabase service-role key in `.env` used by Vite or commit real credentials.
+## Photo uploads
 
-## Add portraits
+1. In Supabase, open **Storage** and create a bucket named `family-photos`.
+2. Set the bucket to **Public** so profile images can be displayed by the website.
+3. Open **SQL Editor** and run the following SQL, replacing the email with the exact admin email used in `.env`:
 
-Put image files in `public/members/` and set a member's photo path in the profile editor, for example:
+```sql
+create policy "Admin can upload family photos"
+on storage.objects for insert to authenticated
+with check (
+  bucket_id = 'family-photos'
+  and (auth.jwt() ->> 'email') = 'YOUR_ADMIN_EMAIL'
+);
 
-`/members/abdullah.jpg`
+create policy "Admin can update family photos"
+on storage.objects for update to authenticated
+using (
+  bucket_id = 'family-photos'
+  and (auth.jwt() ->> 'email') = 'YOUR_ADMIN_EMAIL'
+)
+with check (
+  bucket_id = 'family-photos'
+  and (auth.jwt() ->> 'email') = 'YOUR_ADMIN_EMAIL'
+);
 
-For a source-controlled change, edit the matching entry in the starter member list in `src/App.jsx` and commit the image under `public/members/`.
+create policy "Admin can delete family photos"
+on storage.objects for delete to authenticated
+using (
+  bucket_id = 'family-photos'
+  and (auth.jwt() ->> 'email') = 'YOUR_ADMIN_EMAIL'
+);
 
-## Family data
+create policy "Public can view family photos"
+on storage.objects for select to public
+using (bucket_id = 'family-photos');
+```
 
-The starter tree contains sample placeholder people because the supplied reference image does not provide readable names or biographical details. Replace the entries in `starterMembers` in `src/App.jsx` with the real family records. Each record has:
+4. Sign in as admin, open a member's profile, choose **Edit member details**, then **Choose photo from this device**. Save details after the upload finishes.
 
-- `id`: unique identifier
-- `name`, `relation`, `generation`
-- `parentId`: the parent member's ID (use `null` for a root)
-- `birth`, `death`, `location`, `bio`
-- `photo`: public image path, e.g. `/members/person.jpg`
+## Family data and current limitation
 
-The admin editor currently saves profile changes in that browser's local storage. It is intended for quick curation on the admin device; it does not sync edits to other devices. For multi-admin or cross-device editing, connect a Supabase database table with Row Level Security policies before launch.
+The starter family records are in `src/familyData.js`. Member edits are currently stored in the browser's local storage, so they do not sync between devices yet. Photo files are uploaded to Supabase Storage, but the profile data itself still needs a Supabase database table and Row Level Security before all family members can see the same edits. Do not treat browser-side admin controls as secure authorization for shared data.
 
 ## Build
 
 ```bash
 npm run build
 npm run preview
-``
+```
